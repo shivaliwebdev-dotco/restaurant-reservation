@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive restaurant table reservation system with SVG floor map and waitlist.">
+  <title>Table & Thyme — Restaurant Reservations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">T&T</div>
+      <div><strong>Table & Thyme</strong><span>Coastal dining · reservations</span></div>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-view="booking">Book a table</button>
+      <button class="nav-btn" data-view="staff">Staff view</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="bookingView" class="view active">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">YOUR EVENING, YOUR TABLE</p>
+          <h1>Find your perfect<br><em>spot.</em></h1>
+          <p class="hero-copy">Pick a date, choose your time and let the map guide you to the table that feels right.</p>
+        </div>
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1000&q=85" alt="Warmly lit restaurant dining room">
+          <span>Good food starts with a good table.</span>
+        </div>
+      </div>
+
+      <section class="booking-panel">
+        <div class="step-row">
+          <div class="step active"><b>1</b><span>When?</span></div>
+          <div class="step"><b>2</b><span>Who?</span></div>
+          <div class="step"><b>3</b><span>Where?</span></div>
+        </div>
+
+        <div class="controls-grid">
+          <label>
+            <span>Date</span>
+            <input id="dateInput" type="date">
+          </label>
+          <label>
+            <span>Time</span>
+            <select id="timeInput"></select>
+          </label>
+          <label>
+            <span>Party size</span>
+            <select id="partyInput">
+              <option value="1">1 guest</option><option value="2">2 guests</option>
+              <option value="3">3 guests</option><option value="4">4 guests</option>
+              <option value="5">5 guests</option><option value="6">6 guests</option>
+              <option value="7">7 guests</option><option value="8">8 guests</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="map-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">LIVE FLOOR PLAN</p>
+            <h2>Choose your table</h2>
+          </div>
+          <div class="legend">
+            <span><i class="dot available"></i>Available</span>
+            <span><i class="dot selected"></i>Selected</span>
+            <span><i class="dot booked"></i>Booked</span>
+          </div>
+        </div>
+
+        <div id="notice" class="notice hidden"></div>
+
+        <div class="floor-wrap">
+          <div class="floor-art">
+            <div class="window-strip"><span>WINDOWS</span><i></i><i></i><i></i><i></i></div>
+            <svg id="floorMap" viewBox="0 0 1100 620" role="img" aria-label="Interactive restaurant floor map"></svg>
+            <div class="entrance-label">ENTRANCE</div>
+          </div>
+        </div>
+
+        <div class="map-bottom">
+          <div>
+            <h3>Prefer a list?</h3>
+            <p>Every table is available here too, including keyboard and screen-reader access.</p>
+          </div>
+          <div id="tableList" class="table-list" aria-label="Table choices"></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="staffView" class="view">
+      <div class="staff-head">
+        <div><p class="eyebrow">STAFF DASHBOARD</p><h1>Tonight at a glance.</h1></div>
+        <label>View date <input id="staffDate" type="date"></label>
+      </div>
+      <div class="staff-tools">
+        <input id="searchInput" type="search" placeholder="Search guest name or phone…">
+        <div id="staffStats" class="stats"></div>
+      </div>
+      <div id="staffReservations" class="reservation-list"></div>
+    </section>
+  </main>
+
+  <dialog id="guestDialog">
+    <form method="dialog" id="guestForm">
+      <button class="close" value="cancel" aria-label="Close">×</button>
+      <p class="eyebrow">ALMOST THERE</p>
+      <h2>Save your table</h2>
+      <p id="selectionSummary" class="muted"></p>
+      <label>Guest name<input id="guestName" required autocomplete="name"></label>
+      <label>Phone number<input id="guestPhone" required autocomplete="tel" inputmode="tel"></label>
+      <button class="primary" value="default">Confirm reservation</button>
+    </form>
+  </dialog>
+
+  <dialog id="waitDialog">
+    <form method="dialog" id="waitForm">
+      <button class="close" value="cancel" aria-label="Close">×</button>
+      <p class="eyebrow">TABLES ARE FULL</p>
+      <h2>Join the waitlist</h2>
+      <p id="waitSummary" class="muted"></p>
+      <label>Guest name<input id="waitName" required></label>
+      <label>Phone number<input id="waitPhone" required inputmode="tel"></label>
+      <button class="primary" value="default">Join waitlist</button>
+    </form>
+  </dialog>
+
+  <dialog id="confirmDialog">
+    <div class="confirmation">
+      <div class="success-mark">✓</div>
+      <p class="eyebrow">BOOKING CONFIRMED</p>
+      <h2>Your table is waiting.</h2>
+      <div id="confirmationBody"></div>
+      <button class="primary" onclick="document.getElementById('confirmDialog').close()">Done</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

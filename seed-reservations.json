@@ -1,0 +1,17 @@
+[
+  {"date":"today + 0 days","time":"19:00","table":"T1","party":2,"name":"Ava Fernandes"},
+  {"date":"today + 0 days","time":"19:30","table":"T3","party":4,"name":"Noah Silva"},
+  {"date":"today + 0 days","time":"20:00","table":"T4","party":6,"name":"Mia D'Souza"},
+  {"date":"today + 0 days","time":"20:30","table":"T7","party":8,"name":"Lucas Pereira"},
+  {"date":"today + 1 day","time":"18:00","table":"T2","party":2,"name":"Sara Naik"},
+  {"date":"today + 1 day","time":"19:00","table":"T5","party":4,"name":"Leo Martins"},
+  {"date":"today + 1 day","time":"19:30","table":"T6","party":6,"name":"Nina Costa"},
+  {"date":"today + 1 day","time":"20:00","table":"T12","party":8,"name":"Riya Rao"},
+  {"date":"today + 2 days","time":"18:30","table":"T1","party":2,"name":"Ethan Gomes"},
+  {"date":"today + 2 days","time":"19:00","table":"T9","party":4,"name":"Ivy Dias"},
+  {"date":"today + 2 days","time":"20:00","table":"T10","party":6,"name":"Arjun Shah"},
+  {"date":"today + 3 days","time":"19:00","table":"T3","party":4,"name":"Maya Kamat"},
+  {"date":"today + 3 days","time":"19:30","table":"T8","party":2,"name":"Zoe Rodrigues"},
+  {"date":"today + 4 days","time":"20:00","table":"T11","party":4,"name":"Ryan Pinto"},
+  {"date":"today + 5 days","time":"19:00","table":"T4","party":6,"name":"Anya Mehta"}
+]
